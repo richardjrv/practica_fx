@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="550.0" prefWidth="700.0" stylesheets="@estilo.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mycompany.practica_fx.PrimaryController">
+   <top>
+      <VBox alignment="CENTER" spacing="10.0" stylesheets="@estilo.css">
+         <children>
+            <Label text="📦 SISTEMA DE PRODUCTOS">
+               <font><Font name="System Bold" size="24.0" /></font>
+            </Label>
+            <ImageView fitHeight="54.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@logo.png" />
+               </image>
+            </ImageView>
+            <Label fx:id="lblEstadisticas" text="Productos en sistema: 0" />
+         </children>
+         <padding><Insets bottom="10.0" top="10.0" /></padding>
+      </VBox>
+   </top>
+   <center>
+      <VBox spacing="10.0">
+         <children>
+            <TableView fx:id="table" prefHeight="500.0" prefWidth="660.0">
+              <columns>
+                <TableColumn fx:id="colCodigo" prefWidth="100" text="Código" />
+                <TableColumn fx:id="colNombre" prefWidth="150" text="Nombre" />
+                <TableColumn fx:id="colCategoria" prefWidth="120" text="Categoría" />
+                <TableColumn fx:id="colEstado" prefWidth="120" text="Estado" />
+                <TableColumn fx:id="colPrecio" prefWidth="161.0" text="Precio" />
+              </columns>
+            </TableView>
+            <GridPane hgap="10.0" vgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints prefWidth="100" />
+                  <ColumnConstraints prefWidth="200" />
+                  <ColumnConstraints prefWidth="100" />
+                  <ColumnConstraints prefWidth="200" />
+               </columnConstraints>
+               <children>
+                  <Label text="Código:" />
+                  <TextField fx:id="txtCodigo" GridPane.columnIndex="1" />
+                  <Label text="Nombre:" GridPane.rowIndex="1" />
+                  <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Categoría:" GridPane.columnIndex="2" />
+                  <ComboBox fx:id="cbmCategoria" prefWidth="200" GridPane.columnIndex="3" />
+                  <Label text="Estado:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <ComboBox fx:id="cbmEstado" prefWidth="200" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                  <Label text="Precio:" GridPane.rowIndex="2" />
+                  <TextField fx:id="txtPrecio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+               </children>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+            </GridPane>
+         </children>
+         <padding><Insets left="20.0" right="20.0" /></padding>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER" prefHeight="70.0" spacing="15.0">
+         <children>
+            <Button onAction="#accionLimpiar" styleClass="btn-limpiar" text="Limpiar" />
+            <Button onAction="#accionAgregar" styleClass="btn-agregar" text="Guardar" />
+            <Button onAction="#accionModificar" styleClass="btn-modificar" text="Modificar" />
+            <Button onAction="#accionEliminar" styleClass="btn-eliminar" text="Eliminar" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

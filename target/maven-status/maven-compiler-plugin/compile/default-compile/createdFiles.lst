@@ -1,0 +1,4 @@
+module-info.class
+com\mycompany\practica_fx\App.class
+com\mycompany\practica_fx\PrimaryController.class
+com\mycompany\practica_fx\Producto.class
